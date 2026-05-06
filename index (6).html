@@ -1,0 +1,2011 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CREAO — Run It All.</title>
+<meta name="description" content="CREAO is the AI Super Agent that builds, runs, and scales your work. Chat. Create. Run it all." />
+
+<meta property="og:title" content="CREAO — Run It All." />
+<meta property="og:description" content="The AI Super Agent that builds, runs, and scales your work." />
+<meta property="og:url" content="https://agent.creao.ai/@Sonofpeace" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --paper: #f7f5f0;
+    --paper-2: #efece4;
+    --ink: #0a0a0a;
+    --ink-soft: #1a1a1a;
+    --rule: rgba(10, 10, 10, 0.12);
+    --rule-strong: rgba(10, 10, 10, 0.25);
+    --muted: #5a5a5a;
+    --hairline: 1px solid var(--rule);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    line-height: 1.5;
+  }
+
+  /* Subtle paper grain */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(0,0,0,0.025) 1px, transparent 0);
+    background-size: 3px 3px;
+    pointer-events: none;
+    z-index: 1;
+    mix-blend-mode: multiply;
+  }
+
+  ::selection { background: var(--ink); color: var(--paper); }
+
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .serif { font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic; letter-spacing: -0.01em; }
+
+  .container { max-width: 1320px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 2; }
+  .container-narrow { max-width: 920px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 2; }
+
+  /* ============ NAV ============ */
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(247, 245, 240, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: var(--hairline);
+    z-index: 100;
+  }
+  .nav-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 18px 0;
+  }
+  .logo {
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: 0.18em;
+  }
+  .nav-meta {
+    text-align: center;
+    color: var(--muted);
+  }
+  .nav-meta strong { color: var(--ink); font-weight: 600; }
+  .nav-cta-wrap { text-align: right; }
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 11px 22px;
+    border-radius: 0;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+  }
+  .nav-cta:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 0 var(--ink); }
+  .nav-cta .arrow { transition: transform 0.3s ease; }
+  .nav-cta:hover .arrow { transform: translateX(4px); }
+
+  /* ============ HERO ============ */
+  .hero { padding: 100px 0 80px; position: relative; }
+
+  .hero-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--ink);
+    border-bottom: var(--hairline);
+    padding: 14px 0;
+    margin-bottom: 80px;
+    color: var(--muted);
+  }
+  .hero-meta-row .left { display: flex; gap: 32px; }
+  .hero-meta-row .live::before {
+    content: '';
+    display: inline-block;
+    width: 7px; height: 7px;
+    background: #0a0a0a;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+    animation: blink 1.6s ease-in-out infinite;
+  }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  h1.display {
+    font-size: clamp(56px, 11vw, 168px);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    margin-bottom: 48px;
+  }
+  h1.display .accent {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    margin-top: 48px;
+    padding-top: 48px;
+    border-top: var(--hairline);
+  }
+  .hero-lede {
+    font-size: clamp(20px, 1.6vw, 24px);
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    max-width: 540px;
+  }
+  .hero-lede em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  .hero-cta-block { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+  .btn-ink {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 22px 36px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    position: relative;
+  }
+  .btn-ink::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--ink);
+    transform: translate(8px, 8px);
+    z-index: -1;
+    transition: transform 0.25s ease;
+  }
+  .btn-ink:hover::after { transform: translate(4px, 4px); }
+  .btn-ink:hover { transform: translate(2px, 2px); }
+  .btn-ink .arrow-large {
+    font-size: 22px;
+    transition: transform 0.3s ease;
+  }
+  .btn-ink:hover .arrow-large { transform: translateX(6px); }
+
+  .hero-fineprint {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .hero-fineprint span { display: block; }
+
+  /* ============ MARQUEE ============ */
+  .marquee-band {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 20px 0;
+    overflow: hidden;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  .marquee {
+    display: flex;
+    gap: 64px;
+    white-space: nowrap;
+    animation: scroll 50s linear infinite;
+    width: max-content;
+  }
+  .marquee span {
+    font-family: 'Instrument Serif', serif;
+    font-size: 26px;
+    font-style: italic;
+  }
+  .marquee span::after {
+    content: '✦';
+    font-style: normal;
+    margin-left: 64px;
+    opacity: 0.4;
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ============ SECTION SCAFFOLD ============ */
+  section { padding: 140px 0; position: relative; }
+  section + section { border-top: var(--hairline); }
+
+  .section-tag {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 64px;
+    color: var(--muted);
+  }
+  .section-tag .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+  .section-tag .line {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+    max-width: 300px;
+  }
+  .section-tag .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  h2.section-h {
+    font-size: clamp(36px, 5.5vw, 76px);
+    font-weight: 800;
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    margin-bottom: 32px;
+    max-width: 1100px;
+  }
+  h2.section-h .accent {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .section-sub {
+    font-size: 19px;
+    color: var(--muted);
+    max-width: 580px;
+    line-height: 1.55;
+  }
+
+  /* ============ MANIFESTO ============ */
+  .manifesto {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .manifesto-left { position: sticky; top: 120px; }
+  .manifesto-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 168px;
+    line-height: 1;
+    font-style: italic;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  .manifesto-prose {
+    font-size: clamp(22px, 2.4vw, 32px);
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+  }
+  .manifesto-prose p + p { margin-top: 28px; }
+  .manifesto-prose .em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .manifesto-prose .underline {
+    background-image: linear-gradient(transparent 75%, var(--ink) 75%, var(--ink) 100%);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    padding: 0 2px;
+  }
+
+  /* ============ FEATURE LIST (editorial rows) ============ */
+  .feature-rows { border-top: 1px solid var(--ink); }
+  .feature-row {
+    display: grid;
+    grid-template-columns: 90px 1fr 2fr 220px;
+    gap: 40px;
+    padding: 40px 0;
+    border-bottom: var(--hairline);
+    align-items: start;
+    transition: padding 0.3s ease;
+    cursor: default;
+    position: relative;
+  }
+  .feature-row:hover { padding-left: 16px; }
+  .feature-row .row-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    padding-top: 8px;
+  }
+  .feature-row h3 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+  }
+  .feature-row p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .feature-row .row-tag {
+    text-align: right;
+    color: var(--muted);
+    padding-top: 10px;
+  }
+  .feature-row::before {
+    content: '→';
+    position: absolute;
+    left: -24px;
+    top: 48px;
+    opacity: 0;
+    font-size: 18px;
+    transition: opacity 0.3s ease, left 0.3s ease;
+  }
+  .feature-row:hover::before { opacity: 1; left: -8px; }
+
+  /* ============ HOW IT WORKS — EDITORIAL ============ */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--ink);
+    border-left: 1px solid var(--ink);
+  }
+  .step {
+    border-right: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding: 56px 40px;
+    background: var(--paper);
+    transition: background 0.3s ease;
+    position: relative;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .step:hover { background: var(--ink); color: var(--paper); }
+  .step:hover .step-num, .step:hover h3, .step:hover p, .step:hover .step-meta { color: var(--paper); }
+  .step-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 80px;
+    line-height: 1;
+    font-style: italic;
+    color: var(--ink);
+    transition: color 0.3s ease;
+  }
+  .step h3 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-top: 32px;
+    margin-bottom: 16px;
+    line-height: 1.1;
+    transition: color 0.3s ease;
+  }
+  .step p { color: var(--muted); font-size: 15px; line-height: 1.55; transition: color 0.3s ease; }
+  .step-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 32px;
+    transition: color 0.3s ease;
+  }
+
+  /* ============ USE CASES (editorial cards) ============ */
+  .use-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule-strong);
+    border: 1px solid var(--rule-strong);
+  }
+  .use-card {
+    background: var(--paper);
+    padding: 40px 32px;
+    transition: background 0.3s ease;
+    position: relative;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .use-card:hover { background: var(--paper-2); }
+  .use-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    margin-bottom: 32px;
+  }
+  .use-card h3 {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin-bottom: 16px;
+  }
+  .use-card h3 .em { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; }
+  .use-card p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+  .use-bottom {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: var(--hairline);
+    color: var(--muted);
+  }
+
+  /* ============ PULL QUOTE ============ */
+  .pullquote {
+    padding: 160px 0;
+    background: var(--ink);
+    color: var(--paper);
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  .pullquote-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px;
+    text-align: center;
+  }
+  .pullquote .mono { color: rgba(247, 245, 240, 0.5); margin-bottom: 32px; }
+  .pullquote blockquote {
+    font-size: clamp(32px, 5vw, 64px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+  .pullquote blockquote .em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .pullquote .attrib {
+    margin-top: 48px;
+    color: rgba(247, 245, 240, 0.6);
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ============ FAQ ============ */
+  .faq-wrap { max-width: 920px; margin: 0 auto; }
+  .faq-item {
+    border-top: var(--hairline);
+    padding: 0;
+  }
+  .faq-item:last-child { border-bottom: var(--hairline); }
+  .faq-q {
+    padding: 32px 0;
+    font-size: 22px;
+    font-weight: 600;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 60px 1fr 40px;
+    gap: 24px;
+    align-items: center;
+    user-select: none;
+    letter-spacing: -0.015em;
+  }
+  .faq-q .qnum {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+  .faq-toggle {
+    font-size: 24px;
+    color: var(--ink);
+    font-weight: 300;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: right;
+  }
+  .faq-item.open .faq-toggle { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .faq-a-inner {
+    padding: 0 0 36px 84px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 720px;
+  }
+  .faq-item.open .faq-a { max-height: 400px; }
+
+  /* ============ FINAL CTA ============ */
+  .final-cta {
+    padding: 180px 0;
+    text-align: center;
+    border-top: 1px solid var(--ink);
+    background: var(--paper-2);
+  }
+  .final-cta h2 {
+    font-size: clamp(56px, 12vw, 180px);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    margin-bottom: 56px;
+  }
+  .final-cta h2 .em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .final-cta-sub {
+    font-size: 20px;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 48px;
+    line-height: 1.5;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 120px 0 40px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 80px;
+  }
+  .footer-brand h3 {
+    font-size: 80px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    margin-bottom: 16px;
+  }
+  .footer-brand h3 .em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .footer-brand p {
+    color: rgba(247, 245, 240, 0.6);
+    font-size: 15px;
+    max-width: 320px;
+    line-height: 1.5;
+  }
+  .footer-col h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(247, 245, 240, 0.5);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a {
+    color: var(--paper);
+    text-decoration: none;
+    font-size: 15px;
+    transition: opacity 0.2s ease;
+  }
+  .footer-col a:hover { opacity: 0.6; }
+  .footer-bottom {
+    border-top: 1px solid rgba(247, 245, 240, 0.15);
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    color: rgba(247, 245, 240, 0.5);
+    font-size: 13px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  /* ============ MOCKUP / WATCH IT BUILD ============ */
+  .mockup-section {
+    padding: 140px 0;
+    border-top: var(--hairline);
+    background: var(--paper-2);
+  }
+  .mockup-stage {
+    margin-top: 80px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    position: relative;
+  }
+  .mockup-stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--ink);
+    transform: translate(12px, 12px);
+    z-index: -1;
+  }
+  .mockup-window-bar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    gap: 16px;
+  }
+  .mockup-window-bar .dots { display: flex; gap: 7px; }
+  .mockup-window-bar .dot {
+    width: 10px; height: 10px;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+  }
+  .mockup-window-bar .url { text-align: center; }
+  .mockup-window-bar .live { display: inline-flex; align-items: center; gap: 8px; }
+  .mockup-window-bar .live::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--ink);
+    border-radius: 50%;
+    animation: blink 1.6s ease-in-out infinite;
+  }
+  .mockup-body {
+    padding: 48px;
+    display: grid;
+    gap: 4px;
+  }
+  .mockup-chat {
+    border: 1px solid var(--rule);
+    padding: 22px 26px;
+    background: var(--paper);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 18px;
+    align-items: center;
+    transition: border-color 0.5s ease;
+  }
+  .mockup-chat.active { border-color: var(--ink); }
+  .mockup-chat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .mockup-chat-input {
+    font-size: 19px;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    min-height: 28px;
+    color: var(--ink);
+  }
+  .mockup-chat-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 21px;
+    background: var(--ink);
+    vertical-align: middle;
+    margin-left: 2px;
+    margin-bottom: -3px;
+    animation: cursorBlink 0.9s step-end infinite;
+  }
+  @keyframes cursorBlink { 50% { opacity: 0; } }
+  .mockup-chat-cursor.gone { display: none; }
+  .mockup-chat-send {
+    background: var(--ink);
+    color: var(--paper);
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    opacity: 0.25;
+    transition: opacity 0.5s ease;
+  }
+  .mockup-chat.active .mockup-chat-send { opacity: 1; }
+
+  .mockup-connector {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .mockup-connector::before {
+    content: '';
+    width: 1px;
+    height: 100%;
+    background: var(--ink);
+    opacity: 0.15;
+    transition: opacity 0.5s ease, height 0.5s ease;
+  }
+  .mockup-connector.active::before { opacity: 1; }
+
+  .mockup-agent {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    padding: 28px 32px;
+    opacity: 0.35;
+    transform: translateY(8px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+  }
+  .mockup-agent.active {
+    opacity: 1;
+    transform: translateY(0);
+    border-color: var(--ink);
+  }
+  .mockup-agent-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: var(--hairline);
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .mockup-agent-head h4 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+  .mockup-agent-head h4 .em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .mockup-agent-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.3s ease;
+    white-space: nowrap;
+  }
+  .mockup-agent-status .pulse {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--muted);
+    transition: background 0.3s ease;
+  }
+  .mockup-agent.building .mockup-agent-status .pulse {
+    background: var(--ink);
+    animation: dotPulse 1.1s ease-in-out infinite;
+  }
+  @keyframes dotPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+  .mockup-agent.running .mockup-agent-status .pulse { background: var(--ink); }
+  .mockup-agent.running .mockup-agent-status { color: var(--ink); }
+
+  .mockup-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .mockup-skill {
+    border: 1px solid var(--rule);
+    padding: 7px 13px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.3s ease, color 0.3s ease;
+  }
+  .mockup-skill.appear { opacity: 1; transform: translateY(0); }
+  .mockup-skill.connected { border-color: var(--ink); color: var(--ink); }
+
+  .mockup-agent-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    padding-top: 18px;
+    border-top: var(--hairline);
+  }
+  .mockup-agent-meta .cell { padding-right: 16px; }
+  .mockup-agent-meta .cell + .cell { border-left: var(--hairline); padding-left: 24px; }
+  .mockup-agent-meta .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .mockup-agent-meta .value {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .mockup-output {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    padding: 26px 32px;
+    opacity: 0.35;
+    transform: translateY(8px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+  }
+  .mockup-output.active {
+    opacity: 1;
+    transform: translateY(0);
+    border-color: var(--ink);
+  }
+  .mockup-output-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: var(--hairline);
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .mockup-output-head .channel { color: var(--ink); font-weight: 500; }
+  .mockup-output-author {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .mockup-output-author strong {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .mockup-output-author .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid var(--rule);
+    padding: 3px 7px;
+    color: var(--muted);
+  }
+  .mockup-output-author .time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-left: auto;
+  }
+  .mockup-output-title {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin-bottom: 14px;
+  }
+  .mockup-output-title .em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .mockup-output-list {
+    list-style: none;
+    counter-reset: trend;
+  }
+  .mockup-output-list li {
+    padding: 11px 0;
+    border-top: var(--hairline);
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 14px;
+    font-size: 14px;
+    counter-increment: trend;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    line-height: 1.45;
+  }
+  .mockup-output-list li.appear { opacity: 1; transform: translateY(0); }
+  .mockup-output-list li:last-child { border-bottom: var(--hairline); }
+  .mockup-output-list li::before {
+    content: counter(trend, decimal-leading-zero);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    padding-top: 1px;
+  }
+  .mockup-output-foot {
+    margin-top: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ============ EMAIL CAPTURE ============ */
+  .capture-section {
+    padding: 140px 0;
+    border-top: var(--hairline);
+    background: var(--paper-2);
+  }
+  .capture-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+    margin-top: 60px;
+  }
+  .capture-left h3 {
+    font-size: clamp(36px, 4.8vw, 64px);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    margin-bottom: 28px;
+  }
+  .capture-left h3 .em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .capture-left p {
+    font-size: 17px;
+    color: var(--muted);
+    line-height: 1.55;
+    max-width: 460px;
+  }
+  .capture-bullets {
+    list-style: none;
+    margin-top: 32px;
+    border-top: 1px solid var(--ink);
+  }
+  .capture-bullets li {
+    padding: 18px 0;
+    border-bottom: var(--hairline);
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 16px;
+    color: var(--ink);
+    font-size: 15px;
+  }
+  .capture-bullets li::before {
+    content: '✓';
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .capture-form {
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    padding: 48px;
+    position: relative;
+  }
+  .capture-form::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--ink);
+    transform: translate(10px, 10px);
+    z-index: -1;
+  }
+  .capture-form .form-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .capture-form h4 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .capture-form .desc {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 32px;
+    line-height: 1.55;
+  }
+  .capture-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .capture-input-group label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .capture-input-group input {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--ink);
+    padding: 14px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+  .capture-input-group input:focus { border-bottom-width: 2px; padding-bottom: 13px; }
+  .capture-input-group input::placeholder { color: rgba(10,10,10,0.3); }
+  .capture-submit {
+    width: 100%;
+    background: var(--ink);
+    color: var(--paper);
+    border: 0;
+    padding: 22px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: opacity 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .capture-submit:hover { opacity: 0.85; }
+  .capture-submit:disabled { opacity: 0.4; cursor: not-allowed; }
+  .capture-fineprint {
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+    text-align: center;
+  }
+  .capture-success {
+    display: none;
+    text-align: center;
+    padding: 24px 0;
+  }
+  .capture-success.shown { display: block; }
+  .capture-success .check-circle {
+    width: 64px; height: 64px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+  .capture-success h5 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin-bottom: 10px;
+  }
+  .capture-success p { color: var(--muted); font-size: 15px; }
+
+  /* ============ MOBILE STICKY CTA ============ */
+  .mobile-sticky {
+    display: none;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 20px;
+    z-index: 200;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border-top: 1px solid var(--ink);
+  }
+  .mobile-sticky.visible { transform: translateY(0); }
+  .mobile-sticky-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .mobile-sticky-text {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .mobile-sticky-text strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .mobile-sticky-text span {
+    color: rgba(247, 245, 240, 0.6);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .mobile-sticky-cta {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 12px 20px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 980px) {
+    .hero-bottom, .manifesto { grid-template-columns: 1fr; gap: 40px; }
+    .manifesto-left { position: static; }
+    .manifesto-num { font-size: 100px; }
+    .feature-row { grid-template-columns: 60px 1fr; }
+    .feature-row p, .feature-row .row-tag { grid-column: 1 / -1; padding-left: 0; }
+    .feature-row .row-tag { text-align: left; padding-top: 0; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .use-grid { grid-template-columns: 1fr; }
+    .nav-meta { display: none; }
+    .nav-inner { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-brand h3 { font-size: 56px; }
+    section { padding: 80px 0; }
+    .pullquote, .final-cta { padding: 100px 0; }
+    .container, .container-narrow { padding: 0 20px; }
+    .hero-meta-row .left { gap: 16px; }
+    .step { padding: 40px 24px; min-height: auto; }
+    .faq-q { grid-template-columns: 40px 1fr 30px; gap: 16px; font-size: 18px; }
+    .faq-a-inner { padding-left: 56px; }
+    .capture-section, .mockup-section { padding: 80px 0; }
+    .capture-grid { grid-template-columns: 1fr; gap: 48px; }
+    .capture-form { padding: 32px 24px; }
+    .mockup-body { padding: 24px; }
+    .mockup-window-bar { grid-template-columns: 1fr auto; padding: 12px 16px; gap: 12px; font-size: 10px; }
+    .mockup-window-bar .dots { display: none; }
+    .mockup-agent, .mockup-output { padding: 22px 20px; }
+    .mockup-chat { padding: 18px 20px; }
+    .mockup-chat-input { font-size: 16px; }
+    .mockup-agent-meta { grid-template-columns: 1fr; gap: 12px; }
+    .mockup-agent-meta .cell + .cell { border-left: 0; border-top: var(--hairline); padding-left: 0; padding-top: 12px; }
+    .mockup-stage::after { transform: translate(8px, 8px); }
+    .mobile-sticky { display: block; }
+    .final-cta { padding-bottom: 200px; }
+  }
+  @media (max-width: 540px) {
+    h1.display { font-size: 56px; }
+    .hero-meta-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav>
+  <div class="container nav-inner">
+    <div class="logo">CREAO</div>
+    <div class="nav-meta mono"><strong>v 4.0</strong> &nbsp; / &nbsp; available now</div>
+    <div class="nav-cta-wrap">
+      <a href="https://agent.creao.ai/@Sonofpeace" class="nav-cta" target="_blank" rel="noopener">
+        Start Free <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-meta-row mono">
+      <div class="left">
+        <span class="live">Live</span>
+        <span>Issue 001</span>
+      </div>
+      <div>The AI Super Agent</div>
+      <div>2026 / Edition</div>
+    </div>
+
+    <h1 class="display">
+      Stop doing<br />
+      the work. <span class="accent">Run</span><br />
+      it all.
+    </h1>
+
+    <div class="hero-bottom">
+      <p class="hero-lede">
+        CREAO is the AI Super Agent that builds, schedules, and scales every task on your plate. You chat. <em>It builds the Agent.</em> The Agent runs the work, on its own, on a schedule, in the cloud. You ship more in a day than you used to ship in a week.
+      </p>
+      <div class="hero-cta-block">
+        <a href="https://agent.creao.ai/@Sonofpeace" class="btn-ink" target="_blank" rel="noopener">
+          Start Free
+          <span class="arrow-large">→</span>
+        </a>
+        <div class="hero-fineprint">
+          <span>No credit card required.</span>
+          <span>First Agent live in under two minutes.</span>
+          <span>50+ Skills, 20+ Connectors, ready out of the box.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee-band">
+  <div class="marquee">
+    <span>Chat</span>
+    <span>Create</span>
+    <span>Run it all</span>
+    <span>Build Agents</span>
+    <span>Scale without hiring</span>
+    <span>Memory that compounds</span>
+    <span>Skills that ship</span>
+    <span>Connectors that just work</span>
+    <span>Chat</span>
+    <span>Create</span>
+    <span>Run it all</span>
+    <span>Build Agents</span>
+    <span>Scale without hiring</span>
+    <span>Memory that compounds</span>
+    <span>Skills that ship</span>
+    <span>Connectors that just work</span>
+  </div>
+</div>
+
+<!-- ============ MANIFESTO ============ -->
+<section>
+  <div class="container">
+    <div class="section-tag">
+      <span class="num">(01)</span>
+      <span class="line"></span>
+      <span class="label">The Premise</span>
+    </div>
+
+    <div class="manifesto">
+      <div class="manifesto-left">
+        <div class="manifesto-num">01</div>
+        <div class="mono">A short note on what this is for.</div>
+      </div>
+      <div class="manifesto-prose">
+        <p>You have a long list of things you want to do, and a short list of hours to do them in. The gap between those two lists is where most ideas <span class="em">quietly die</span>.</p>
+        <p>CREAO is built for that gap. Not another chatbot, not another tool, not another tab. A Super Agent that <span class="underline">builds Agents on demand</span>, runs them on a schedule, and remembers everything you taught it.</p>
+        <p>The first Agent is the hook. <span class="em">The fifth Agent is a system.</span> The tenth is a company that runs while you sleep.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MOCKUP / WATCH IT BUILD ============ -->
+<section class="mockup-section">
+  <div class="container">
+    <div class="section-tag">
+      <span class="num">(02)</span>
+      <span class="line"></span>
+      <span class="label">Watch It Build</span>
+    </div>
+
+    <h2 class="section-h">From a <span class="accent">single sentence</span>,<br />to a system that ships.</h2>
+    <p class="section-sub">A live look at what happens when you ask CREAO for something. The Super Agent picks the Skills, builds the Agent, and runs it. No edits required.</p>
+
+    <div class="mockup-stage" id="mockupStage">
+      <div class="mockup-window-bar">
+        <div class="dots">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <div class="url">creao.ai / workspace</div>
+        <div class="live">Live</div>
+      </div>
+
+      <div class="mockup-body">
+        <!-- Stage 1: Chat input -->
+        <div class="mockup-chat" id="mockupChat">
+          <div>
+            <div class="mockup-chat-label">You · Super Agent</div>
+            <div class="mockup-chat-input">
+              <span id="mockupTyping"></span><span class="mockup-chat-cursor" id="mockupCursor"></span>
+            </div>
+          </div>
+          <div class="mockup-chat-send" aria-hidden="true">→</div>
+        </div>
+
+        <div class="mockup-connector" id="mockupConn1"></div>
+
+        <!-- Stage 2: Agent card -->
+        <div class="mockup-agent" id="mockupAgent">
+          <div class="mockup-agent-head">
+            <h4>Daily <span class="em">AI Trends</span> Digest</h4>
+            <div class="mockup-agent-status">
+              <span class="pulse"></span>
+              <span id="mockupStatus">Initializing</span>
+            </div>
+          </div>
+          <div class="mockup-skills" id="mockupSkills">
+            <span class="mockup-skill">Web Search</span>
+            <span class="mockup-skill">Trend Ranking</span>
+            <span class="mockup-skill">Slack Connector</span>
+          </div>
+          <div class="mockup-agent-meta">
+            <div class="cell"><div class="label">Schedule</div><div class="value">Daily · 7:00 AM</div></div>
+            <div class="cell"><div class="label">Memory</div><div class="value">Active</div></div>
+            <div class="cell"><div class="label">Runs Today</div><div class="value" id="mockupRuns">000</div></div>
+          </div>
+        </div>
+
+        <div class="mockup-connector" id="mockupConn2"></div>
+
+        <!-- Stage 3: Slack-style output -->
+        <div class="mockup-output" id="mockupOutput">
+          <div class="mockup-output-head">
+            <span class="channel"># ai-trends</span>
+            <span>Slack · Posted by Agent</span>
+          </div>
+          <div class="mockup-output-author">
+            <strong>CREAO Agent</strong>
+            <span class="badge">App</span>
+            <span class="time">7:00 AM</span>
+          </div>
+          <div class="mockup-output-title">Daily <span class="em">AI Trends</span> · 5 picks</div>
+          <ul class="mockup-output-list" id="mockupList">
+            <li>Anthropic ships Claude 4 with native agent mode</li>
+            <li>Gemini 3 hits new code reasoning benchmark</li>
+            <li>Grok 4 launches with live web search built in</li>
+            <li>Llama 4 matches GPT-4 on reasoning evals</li>
+            <li>OpenAI rolls out voice mode to free tier users</li>
+          </ul>
+          <div class="mockup-output-foot">Posted by Agent · Daily AI Trends Digest · runs every morning</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES (editorial row list) ============ -->
+<section>
+  <div class="container">
+    <div class="section-tag">
+      <span class="num">(03)</span>
+      <span class="line"></span>
+      <span class="label">What CREAO Is</span>
+    </div>
+
+    <h2 class="section-h">An <span class="accent">operating system</span> for your work.</h2>
+    <p class="section-sub">Six components. Built to work as one. Each piece earns its place.</p>
+
+    <div class="feature-rows" style="margin-top: 80px;">
+      <div class="feature-row">
+        <div class="row-num">001</div>
+        <h3>Super Agent</h3>
+        <p>Chat with one Agent. It picks the right Skills and Connectors, builds the workflow, runs it, and reports back. The conductor for everything else on this page.</p>
+        <div class="row-tag mono">Conversational AI</div>
+      </div>
+      <div class="feature-row">
+        <div class="row-num">002</div>
+        <h3>Agents</h3>
+        <p>Reusable workers built from a single sentence. Run on demand or on schedule, in the cloud, twenty-four hours a day. Chain them and they become a team.</p>
+        <div class="row-tag mono">Workers / Cron</div>
+      </div>
+      <div class="feature-row">
+        <div class="row-num">003</div>
+        <h3>Memory</h3>
+        <p>Persistent context across every conversation, every Agent, every run. Your brand voice, your decisions, your projects. CREAO gets sharper the longer you use it.</p>
+        <div class="row-tag mono">Persistent Context</div>
+      </div>
+      <div class="feature-row">
+        <div class="row-num">004</div>
+        <h3>Skills</h3>
+        <p>Fifty-plus pre-built capabilities. Writing, design, research, video, voice, finance, slides, scheduling. Drop one in and it works on day one.</p>
+        <div class="row-tag mono">50+ Capabilities</div>
+      </div>
+      <div class="feature-row">
+        <div class="row-num">005</div>
+        <h3>Connectors</h3>
+        <p>Native links to X, YouTube, Slack, Discord, Notion, Google Workspace, Gmail, GitHub, Asana, and more. Built once. Authorized once. Used forever.</p>
+        <div class="row-tag mono">20+ Integrations</div>
+      </div>
+      <div class="feature-row">
+        <div class="row-num">006</div>
+        <h3>Workspace</h3>
+        <p>One home for every Agent, file, run, and conversation. Persistent, searchable, yours. The Agents you build today still run tomorrow without a finger lifted.</p>
+        <div class="row-tag mono">Cloud / Persistent</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section>
+  <div class="container">
+    <div class="section-tag">
+      <span class="num">(04)</span>
+      <span class="line"></span>
+      <span class="label">How It Runs</span>
+    </div>
+
+    <h2 class="section-h">Ask. Get. Build.<br /><span class="accent">Run.</span> Repeat.</h2>
+    <p class="section-sub">From idea to running Agent in under two minutes. No code. No setup. No learning curve.</p>
+
+    <div class="steps-grid" style="margin-top: 80px;">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div>
+          <h3>Tell CREAO what you need.</h3>
+          <p>"Find AI tool trends every morning and post them to Slack." That is the brief. That is enough.</p>
+        </div>
+        <div class="step-meta">Step One / Conversation</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div>
+          <h3>Watch the Agent get built.</h3>
+          <p>CREAO assembles the right Skills and Connectors, drafts the Agent, and asks two clarifying questions if it needs to.</p>
+        </div>
+        <div class="step-meta">Step Two / Assembly</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div>
+          <h3>Run it once or schedule it.</h3>
+          <p>Run on demand. Or set a schedule and forget it. The Agent runs in the cloud whether your laptop is open or not.</p>
+        </div>
+        <div class="step-meta">Step Three / Deploy</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div>
+          <h3>Chain it. Scale it.</h3>
+          <p>Connect Agents to other Agents. One person becomes a team. A team becomes a company that runs itself.</p>
+        </div>
+        <div class="step-meta">Step Four / Compound</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ USE CASES ============ -->
+<section>
+  <div class="container">
+    <div class="section-tag">
+      <span class="num">(05)</span>
+      <span class="line"></span>
+      <span class="label">In The Wild</span>
+    </div>
+
+    <h2 class="section-h">What people are <span class="accent">running</span> on CREAO right now.</h2>
+    <p class="section-sub">Six common patterns. Hundreds of variations. Each one started with a single sentence.</p>
+
+    <div class="use-grid" style="margin-top: 80px;">
+      <div class="use-card">
+        <div>
+          <div class="use-num">01 / Solopreneur</div>
+          <h3>An entire <span class="em">content engine</span>, on autopilot.</h3>
+          <p>X threads, YouTube Shorts, blog posts, newsletters. Generated, scheduled, posted, all while you focus on the actual business.</p>
+        </div>
+        <div class="use-bottom mono">Outcome / Daily output, zero burnout</div>
+      </div>
+      <div class="use-card">
+        <div>
+          <div class="use-num">02 / Marketer</div>
+          <h3>Competitor tracking, <span class="em">delivered before coffee</span>.</h3>
+          <p>Daily reports on competitor moves, ad creative, pricing changes, content shifts. Sent to Slack at 7am. Every day.</p>
+        </div>
+        <div class="use-bottom mono">Outcome / Always informed, never reactive</div>
+      </div>
+      <div class="use-card">
+        <div>
+          <div class="use-num">03 / Founder</div>
+          <h3>Investor updates that <span class="em">write themselves</span>.</h3>
+          <p>Pulls metrics from your tools, generates the update, formats it, sends it. Monthly reports go from a four-hour task to a four-minute review.</p>
+        </div>
+        <div class="use-bottom mono">Outcome / 60x time saved per month</div>
+      </div>
+      <div class="use-card">
+        <div>
+          <div class="use-num">04 / Creator</div>
+          <h3>YouTube Shorts on <span class="em">full autopilot</span>.</h3>
+          <p>Trending topic research, script, voiceover, visuals, upload, hashtags. One Agent. Daily output. No more posting drought.</p>
+        </div>
+        <div class="use-bottom mono">Outcome / Daily Shorts, zero studio time</div>
+      </div>
+      <div class="use-card">
+        <div>
+          <div class="use-num">05 / SMB Owner</div>
+          <h3>Customer follow-up that <span class="em">never sleeps</span>.</h3>
+          <p>New leads get personalized replies in minutes. Past customers get re-engagement campaigns. Reviews get responses. All automated.</p>
+        </div>
+        <div class="use-bottom mono">Outcome / 24/7 response, no hires</div>
+      </div>
+      <div class="use-card">
+        <div>
+          <div class="use-num">06 / Team Lead</div>
+          <h3>Reports and dashboards <span class="em">on schedule</span>.</h3>
+          <p>Stop chasing teammates for updates. Agents pull from your tools, summarize, and ship the report on schedule. Every Friday.</p>
+        </div>
+        <div class="use-bottom mono">Outcome / Operational visibility, no friction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PULL QUOTE ============ -->
+<section class="pullquote">
+  <div class="pullquote-inner">
+    <div class="mono">A note on what this actually means</div>
+    <blockquote>
+      The future of work is not <span class="em">"AI replaces you."</span> It is one person with a team of Agents shipping more than companies of fifty. CREAO is how you get there.
+    </blockquote>
+    <div class="attrib">The CREAO Promise</div>
+  </div>
+</section>
+
+<!-- ============ EMAIL CAPTURE ============ -->
+<section class="capture-section">
+  <div class="container">
+    <div class="section-tag">
+      <span class="num">(06)</span>
+      <span class="line"></span>
+      <span class="label">The Inside Track</span>
+    </div>
+
+    <h2 class="section-h">Get the playbook<br />before you <span class="accent">start.</span></h2>
+    <p class="section-sub">Join the CREAO Operators newsletter and get the free guide most people only learn after their tenth Agent.</p>
+
+    <div class="capture-grid">
+      <div class="capture-left">
+        <h3>Build Your <span class="em">First Agent</span> in 5 Minutes.</h3>
+        <p>A short, no-fluff guide written for operators. Real examples, copy-paste prompts, the exact patterns that turn a single Agent into a system you can scale.</p>
+        <ul class="capture-bullets">
+          <li><span>The five Agent patterns that compound the fastest</span></li>
+          <li><span>The exact first prompt that gets a working Agent in under two minutes</span></li>
+          <li><span>How to chain Agents without breaking anything</span></li>
+          <li><span>A weekly note from the operators shipping the most</span></li>
+        </ul>
+      </div>
+
+      <div class="capture-form" id="captureForm">
+        <div class="form-tag">
+          <span>Free Guide</span>
+          <span>No spam</span>
+        </div>
+        <h4>Send me the guide.</h4>
+        <p class="desc">Drop your email. The guide hits your inbox in sixty seconds. The newsletter ships every Friday.</p>
+
+        <form id="captureFormEl" autocomplete="on">
+          <div class="capture-input-group">
+            <label for="captureName">Name</label>
+            <input type="text" id="captureName" name="name" placeholder="Your first name" required>
+          </div>
+          <div class="capture-input-group">
+            <label for="captureEmail">Email</label>
+            <input type="email" id="captureEmail" name="email" placeholder="you@domain.com" required>
+          </div>
+          <button type="submit" class="capture-submit">
+            Send The Guide
+            <span>→</span>
+          </button>
+          <div class="capture-fineprint">
+            By subscribing you agree to occasional emails about CREAO. Unsubscribe in one click, any time.
+          </div>
+        </form>
+
+        <div class="capture-success" id="captureSuccess">
+          <div class="check-circle">✓</div>
+          <h5>Check your inbox.</h5>
+          <p>The guide is on its way. While you wait, start your free CREAO account and build the first Agent.</p>
+          <a href="https://agent.creao.ai/@Sonofpeace" class="btn-ink" target="_blank" rel="noopener" style="margin-top: 24px;">Start Free <span class="arrow-large">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section>
+  <div class="container-narrow">
+    <div class="section-tag">
+      <span class="num">(07)</span>
+      <span class="line"></span>
+      <span class="label">Questions</span>
+    </div>
+
+    <h2 class="section-h" style="margin-bottom: 80px;">Things people ask<br />before they <span class="accent">start</span>.</h2>
+
+    <div class="faq-wrap">
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="qnum">01</span>
+          <span>Do I need to know how to code?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">No. You chat. CREAO builds. If you can describe what you want in plain English, you can build Agents. The interface is a conversation, not a settings panel.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="qnum">02</span>
+          <span>Is there really a free tier?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Yes. Sign up, build your first Agent, run it. No credit card required. Upgrade only when you want more capacity, more Connectors, or more concurrent runs.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="qnum">03</span>
+          <span>What can Agents actually do?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Anything you currently do in a browser, doc, or app. Research, write, design, post, analyze, schedule, message, summarize, generate video, generate voice, automate workflows across twenty-plus platforms.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="qnum">04</span>
+          <span>How is this different from ChatGPT?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">ChatGPT answers questions. CREAO runs your work. Agents have Memory, Skills, Connectors, and schedules. They keep working after the conversation ends. They produce real output, on time, every time.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="qnum">05</span>
+          <span>Can my Agents run on a schedule?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Yes. Hourly, daily, weekly, custom cron. Your Agents run in the cloud whether your laptop is open or not.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="qnum">06</span>
+          <span>Will my Agents remember context?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Yes. Memory is built in. Brand voice, preferences, past projects, decisions, all persist. Every run is sharper than the last one.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="qnum">07</span>
+          <span>How fast is the first Agent?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Most users have their first working Agent in under two minutes. The fifth Agent is when CREAO stops being a tool and starts being a system.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final-cta">
+  <div class="container">
+    <div class="mono" style="margin-bottom: 32px; color: var(--muted);">(08) — The Beginning</div>
+    <h2>
+      Your work is waiting.<br />
+      Let it <span class="em">run itself</span>.
+    </h2>
+    <p class="final-cta-sub">
+      The first Agent is the hook. The fifth is the system. Start free. Build something today. Watch it run tomorrow.
+    </p>
+    <a href="https://agent.creao.ai/@Sonofpeace" class="btn-ink" target="_blank" rel="noopener">
+      Claim Your Free CREAO Account
+      <span class="arrow-large">→</span>
+    </a>
+    <div style="margin-top: 32px; color: var(--muted); font-size: 13px;">
+      No credit card. First Agent in two minutes.
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Run<br /><span class="em">it all.</span></h3>
+        <p>CREAO is the AI Super Agent for operators, builders, and teams of one. Built for the next decade of work.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="https://agent.creao.ai/@Sonofpeace" target="_blank" rel="noopener">Get Started</a></li>
+          <li><a href="https://agent.creao.ai/@Sonofpeace" target="_blank" rel="noopener">Super Agent</a></li>
+          <li><a href="https://agent.creao.ai/@Sonofpeace" target="_blank" rel="noopener">Agents</a></li>
+          <li><a href="https://agent.creao.ai/@Sonofpeace" target="_blank" rel="noopener">Connectors</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Use Cases</h4>
+        <ul>
+          <li><a href="https://agent.creao.ai/@Sonofpeace" target="_blank" rel="noopener">Solopreneurs</a></li>
+          <li><a href="https://agent.creao.ai/@Sonofpeace" target="_blank" rel="noopener">Marketers</a></li>
+          <li><a href="https://agent.creao.ai/@Sonofpeace" target="_blank" rel="noopener">Founders</a></li>
+          <li><a href="https://agent.creao.ai/@Sonofpeace" target="_blank" rel="noopener">Creators</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://agent.creao.ai/@Sonofpeace" target="_blank" rel="noopener">Sign Up Free</a></li>
+          <li><a href="https://agent.creao.ai/@Sonofpeace" target="_blank" rel="noopener">Documentation</a></li>
+          <li><a href="https://agent.creao.ai/@Sonofpeace" target="_blank" rel="noopener">Community</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 CREAO / Run it all.</div>
+      <div class="mono">Independent affiliate page</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MOBILE STICKY CTA ============ -->
+<div class="mobile-sticky" id="mobileSticky">
+  <div class="mobile-sticky-inner">
+    <div class="mobile-sticky-text">
+      <strong>Run it all.</strong>
+      <span>First Agent in 2 min</span>
+    </div>
+    <a href="https://agent.creao.ai/@Sonofpeace" class="mobile-sticky-cta" target="_blank" rel="noopener">
+      Start Free →
+    </a>
+  </div>
+</div>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Open first FAQ by default
+  document.querySelector('.faq-item')?.classList.add('open');
+
+  // ============ MOCKUP ANIMATION ============
+  const mockupStage = document.getElementById('mockupStage');
+  if (mockupStage) {
+    const mockupChat = document.getElementById('mockupChat');
+    const mockupTyping = document.getElementById('mockupTyping');
+    const mockupCursor = document.getElementById('mockupCursor');
+    const mockupConn1 = document.getElementById('mockupConn1');
+    const mockupConn2 = document.getElementById('mockupConn2');
+    const mockupAgent = document.getElementById('mockupAgent');
+    const mockupStatus = document.getElementById('mockupStatus');
+    const mockupSkills = document.querySelectorAll('#mockupSkills .mockup-skill');
+    const mockupOutput = document.getElementById('mockupOutput');
+    const mockupList = document.querySelectorAll('#mockupList li');
+    const mockupRuns = document.getElementById('mockupRuns');
+
+    const PROMPT_TEXT = 'Find AI tool trends every morning and post the top 5 to Slack at 7am';
+    const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+    let mockupRunning = false;
+    let mockupCancelled = false;
+
+    function resetMockup() {
+      mockupTyping.textContent = '';
+      mockupCursor.classList.remove('gone');
+      mockupChat.classList.remove('active');
+      mockupConn1.classList.remove('active');
+      mockupConn2.classList.remove('active');
+      mockupAgent.classList.remove('active', 'building', 'running');
+      mockupOutput.classList.remove('active');
+      mockupSkills.forEach(s => s.classList.remove('appear', 'connected'));
+      mockupList.forEach(li => li.classList.remove('appear'));
+      mockupStatus.textContent = 'Initializing';
+      mockupRuns.textContent = '000';
+    }
+
+    async function runMockup() {
+      if (mockupRunning) return;
+      mockupRunning = true;
+      while (!mockupCancelled) {
+        resetMockup();
+        await sleep(900);
+
+        // Stage 1: Type the prompt
+        for (let i = 0; i < PROMPT_TEXT.length; i++) {
+          if (mockupCancelled) break;
+          mockupTyping.textContent = PROMPT_TEXT.slice(0, i + 1);
+          await sleep(28 + Math.random() * 35);
+        }
+        await sleep(450);
+        mockupCursor.classList.add('gone');
+        mockupChat.classList.add('active');
+        await sleep(550);
+
+        // Connector 1 lights up
+        mockupConn1.classList.add('active');
+        await sleep(450);
+
+        // Stage 2: Agent appears
+        mockupAgent.classList.add('active');
+        await sleep(550);
+        mockupAgent.classList.add('building');
+        mockupStatus.textContent = 'Building';
+        await sleep(600);
+
+        // Skills connect one by one
+        for (let i = 0; i < mockupSkills.length; i++) {
+          if (mockupCancelled) break;
+          mockupSkills[i].classList.add('appear');
+          await sleep(280);
+          mockupSkills[i].classList.add('connected');
+          await sleep(180);
+        }
+
+        await sleep(400);
+        mockupStatus.textContent = 'Connecting';
+        await sleep(700);
+        mockupAgent.classList.remove('building');
+        mockupAgent.classList.add('running');
+        mockupStatus.textContent = 'Running';
+        mockupRuns.textContent = '001';
+        await sleep(550);
+
+        // Connector 2
+        mockupConn2.classList.add('active');
+        await sleep(400);
+
+        // Stage 3: Slack output appears
+        mockupOutput.classList.add('active');
+        await sleep(450);
+        for (let i = 0; i < mockupList.length; i++) {
+          if (mockupCancelled) break;
+          mockupList[i].classList.add('appear');
+          await sleep(170);
+        }
+
+        // Hold the final state
+        await sleep(5500);
+      }
+      mockupRunning = false;
+    }
+
+    // Pause/resume based on visibility (saves CPU when off-screen)
+    if ('IntersectionObserver' in window) {
+      const mockupObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            mockupCancelled = false;
+            if (!mockupRunning) runMockup();
+          } else {
+            mockupCancelled = true;
+          }
+        });
+      }, { threshold: 0.15 });
+      mockupObserver.observe(mockupStage);
+    } else {
+      runMockup();
+    }
+
+    // Pause when tab is hidden
+    document.addEventListener('visibilitychange', () => {
+      mockupCancelled = document.hidden;
+      if (!document.hidden && !mockupRunning) runMockup();
+    });
+  }
+
+  // ============ EMAIL CAPTURE ============
+  // Wire this up to your real backend (ConvertKit, Mailchimp, Beehiiv, custom API)
+  // For now it shows the success state and logs to console.
+  const captureFormEl = document.getElementById('captureFormEl');
+  const captureSuccess = document.getElementById('captureSuccess');
+  captureFormEl.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = captureFormEl.querySelector('.capture-submit');
+    const originalText = button.innerHTML;
+    button.disabled = true;
+    button.innerHTML = 'Sending...';
+
+    const data = {
+      name: document.getElementById('captureName').value,
+      email: document.getElementById('captureEmail').value
+    };
+    console.log('Email capture submitted:', data);
+
+    // TODO: Replace this stub with a real fetch() to your email service.
+    // Example:
+    // await fetch('https://api.convertkit.com/v3/forms/FORM_ID/subscribe', {
+    //   method: 'POST', headers: { 'Content-Type': 'application/json' },
+    //   body: JSON.stringify({ api_key: 'YOUR_KEY', email: data.email, first_name: data.name })
+    // });
+
+    setTimeout(() => {
+      captureFormEl.style.display = 'none';
+      document.querySelector('.capture-form .form-tag').style.display = 'none';
+      document.querySelector('.capture-form h4').style.display = 'none';
+      document.querySelector('.capture-form .desc').style.display = 'none';
+      captureSuccess.classList.add('shown');
+    }, 800);
+  });
+
+  // ============ MOBILE STICKY CTA ============
+  const mobileSticky = document.getElementById('mobileSticky');
+  let lastScroll = 0;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y > 800) {
+      mobileSticky.classList.add('visible');
+    } else {
+      mobileSticky.classList.remove('visible');
+    }
+    lastScroll = y;
+  }, { passive: true });
+
+  // CTA tracking placeholder
+  document.querySelectorAll('a[href*="agent.creao.ai"]').forEach(link => {
+    link.addEventListener('click', () => {
+      console.log('Affiliate CTA clicked:', link.textContent.trim());
+      // gtag('event', 'affiliate_click', { 'cta_text': link.textContent.trim() });
+    });
+  });
+
+  // Subtle scroll reveal (only for sections, not aggressive fade)
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -80px 0px' });
+
+    document.querySelectorAll('section').forEach(s => {
+      s.style.opacity = '0';
+      s.style.transform = 'translateY(16px)';
+      s.style.transition = 'opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1)';
+      observer.observe(s);
+    });
+  }
+</script>
+
+</body>
+</html>
